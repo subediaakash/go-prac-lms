@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: go_lms_db
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_DB: go_lms_db
+      POSTGRES_USER: go_lms_db
+      POSTGRES_PASSWORD: go_lms_db
+      POSTGRES_HOST_AUTH_METHOD: trust  # Add this line
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+# Remove the pg_hba.conf volume mount and command
+
+volumes:
+  postgres_data:
